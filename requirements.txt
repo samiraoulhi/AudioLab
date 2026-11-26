@@ -1,0 +1,7 @@
+streamlit
+numpy
+scipy
+soundfile
+plotly
+pandas
+scikit-learn

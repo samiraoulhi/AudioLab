@@ -1,0 +1,21 @@
+# Environnement Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Données audio
+data/
+*.wav
+*.mp3
+*.flac
+
+# Configuration
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# Système
+.DS_Store
