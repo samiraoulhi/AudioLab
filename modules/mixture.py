@@ -27,9 +27,8 @@ def show_mixture_generation():
         "AudioLab generates the mixtures."
     )
 
-    # ==================================================
     # 1. IMPORT AUDIO
-    # ==================================================
+ 
 
     st.subheader("1. Import source signals")
 
@@ -68,9 +67,9 @@ def show_mixture_generation():
         )
         return
 
-    # ==================================================
+  
     # 2. CONVERT TO MONO
-    # ==================================================
+   
 
     source1 = convert_to_mono(audio1)
     source2 = convert_to_mono(audio2)
@@ -82,9 +81,9 @@ def show_mixture_generation():
     c1.metric("Source 1 duration", f"{len(source1)/sr1:.2f} s")
     c2.metric("Source 2 duration", f"{len(source2)/sr2:.2f} s")
 
-    # ==================================================
+
     # 3. ALIGN SOURCES
-    # ==================================================
+
 
     common_length = min(len(source1), len(source2))
 
@@ -101,9 +100,8 @@ def show_mixture_generation():
     source1 = source1[:common_length]
     source2 = source2[:common_length]
 
-    # ==================================================
     # 4. SOURCE GAINS
-    # ==================================================
+  
 
     st.markdown("#### Source amplitudes")
 
@@ -126,9 +124,8 @@ def show_mixture_generation():
 
     S = np.column_stack((source1, source2))
 
-    # ==================================================
     # 5. MIXING MATRIX
-    # ==================================================
+ 
 
     st.subheader("3. Configure mixing matrix")
 
@@ -177,9 +174,8 @@ def show_mixture_generation():
         )
         return
 
-    # ==================================================
     # 6. GENERATE MIXTURES
-    # ==================================================
+    
 
     st.subheader("4. Generate mixtures")
 
@@ -205,9 +201,8 @@ def show_mixture_generation():
 
         st.success("Mixtures generated successfully!")
 
-    # ==================================================
+  
     # 7. DISPLAY GENERATED RESULTS
-    # ==================================================
 
     X = st.session_state.observations
 
@@ -226,9 +221,9 @@ def show_mixture_generation():
     c2.metric("Sampling rate", f"{sr:,} Hz")
     c3.metric("Duration", f"{len(X)/sr:.2f} s")
 
-    # ==================================================
+    
     # 8. WAVEFORM
-    # ==================================================
+   
 
     st.subheader("6. Waveform visualization")
 
@@ -257,9 +252,9 @@ def show_mixture_generation():
         with tab:
             plot_waveform(signal, sr, name)
 
-    # ==================================================
+   
     # 9. AUDIO PLAYBACK
-    # ==================================================
+
 
     st.subheader("7. Listen to mixtures")
 
@@ -279,9 +274,9 @@ def show_mixture_generation():
             format="audio/wav"
         )
 
-    # ==================================================
+  
     # 10. SPECTROGRAMS
-    # ==================================================
+
 
     st.subheader("8. Mixture spectrograms")
 
@@ -297,9 +292,9 @@ def show_mixture_generation():
             X[:, 1], sr, "Mixture 2 spectrogram"
         )
 
-    # ==================================================
+   
     # 11. DOWNLOAD
-    # ==================================================
+   
 
     st.subheader("9. Export mixtures")
 
@@ -333,9 +328,9 @@ def show_mixture_generation():
         use_container_width=True
     )
 
-    # ==================================================
+  
     # 12. SCIENTIFIC INFORMATION
-    # ==================================================
+
 
     with st.expander("Scientific information"):
 
